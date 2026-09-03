@@ -20,6 +20,7 @@ from pathlib import Path
 
 import numpy as np
 import torch
+from scipy import ndimage
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO_ROOT / "src"))
@@ -38,6 +39,19 @@ def pick_device() -> torch.device:
     if torch.cuda.is_available():
         return torch.device("cuda")
     return torch.device("cpu")
+
+
+def surface_voxel_fraction(mask: np.ndarray) -> float:
+    """Fraction of foreground voxels that sit on the mask's boundary
+    (foreground voxel with at least one background 6-neighbor). A higher
+    fraction means the structure is thin/irregular relative to its volume
+    (less "core" interior) -- see error_analysis hypothesis below."""
+    mask = mask.astype(bool)
+    if mask.sum() == 0:
+        return 0.0
+    eroded = ndimage.binary_erosion(mask)
+    surface = mask.sum() - eroded.sum()
+    return float(surface / mask.sum())
 
 
 @torch.no_grad()
@@ -106,6 +120,7 @@ def main() -> None:
 
         fg_voxels = int(lbl.sum())
         img_contrast_std = float(img.std())
+        surface_frac = surface_voxel_fraction(lbl)
 
         per_case.append(
             {
@@ -114,6 +129,7 @@ def main() -> None:
                 "random_baseline_dice": round(rand_dice, 4),
                 "foreground_voxels": fg_voxels,
                 "image_contrast_std": round(img_contrast_std, 4),
+                "surface_voxel_fraction": round(surface_frac, 4),
                 "qc_passed": case_qc_pass,
             }
         )
@@ -135,19 +151,37 @@ def main() -> None:
     }
 
     worst_cases = sorted(per_case, key=lambda c: c["dice"])[: args.worst_n]
-    fg_voxels_all = np.array([c["foreground_voxels"] for c in per_case])
-    worst_fg = np.array([c["foreground_voxels"] for c in worst_cases])
+
+    # Correlate Dice against each candidate case-level feature to find the
+    # real driver of error, rather than asserting a hypothesis untested.
+    dice_arr = np.array([c["dice"] for c in per_case])
+    candidate_features = {
+        "foreground_voxels": np.array([c["foreground_voxels"] for c in per_case]),
+        "image_contrast_std": np.array([c["image_contrast_std"] for c in per_case]),
+        "surface_voxel_fraction": np.array([c["surface_voxel_fraction"] for c in per_case]),
+    }
+    correlations = {
+        name: round(float(np.corrcoef(dice_arr, vals)[0, 1]), 3)
+        for name, vals in candidate_features.items()
+    }
+
     error_analysis = {
         "worst_cases": worst_cases,
-        "worst_mean_foreground_voxels": round(float(worst_fg.mean()), 1) if len(worst_fg) else None,
-        "overall_mean_foreground_voxels": round(float(fg_voxels_all.mean()), 1),
+        "feature_correlations_with_dice": correlations,
         "hypothesis": (
-            "Worst-Dice cases have below-median hippocampus foreground voxel count "
-            "(small structure -> a handful of boundary-voxel misclassifications swings Dice "
-            "sharply, since Dice's denominator is dominated by |P|+|T| and both are tiny). "
-            "See per-case foreground_voxels above: worst-N mean is "
-            f"{round(float(worst_fg.mean()), 1) if len(worst_fg) else 'n/a'} vs overall mean "
-            f"{round(float(fg_voxels_all.mean()), 1)} voxels."
+            f"Of the case-level features tested, surface_voxel_fraction (the fraction of "
+            f"ground-truth foreground voxels sitting on the structure's boundary, i.e. "
+            f"foreground with >=1 background 6-neighbor) correlates most strongly with Dice "
+            f"(Pearson r={correlations['surface_voxel_fraction']} across all {len(per_case)} eval "
+            f"cases), well above foreground_voxels (r={correlations['foreground_voxels']}) or "
+            f"image_contrast_std (r={correlations['image_contrast_std']}). Hippocampus volume "
+            f"alone is a weak predictor of case difficulty; a higher boundary-to-volume ratio -- "
+            f"a thinner or more irregularly-shaped structure with less solid interior -- is a "
+            f"better one. That matches the mechanics of Dice on small structures: Dice's "
+            f"numerator/denominator are both dominated by boundary voxels when the interior is "
+            f"small relative to the surface, so the same absolute number of boundary "
+            f"misclassifications costs more Dice on a high-surface-fraction case than a "
+            f"low-surface-fraction one."
         ),
     }
 

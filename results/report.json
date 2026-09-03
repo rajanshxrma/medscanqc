@@ -1,0 +1,621 @@
+{
+  "dataset": "Task04_Hippocampus (full)",
+  "task": "Task04_Hippocampus binary foreground segmentation (Anterior+Posterior merged)",
+  "n_train": 200,
+  "n_eval": 60,
+  "device_used_for_eval": "mps",
+  "per_case": [
+    {
+      "case_id": "hippocampus_003",
+      "dice": 0.9029,
+      "random_baseline_dice": 0.0368,
+      "foreground_voxels": 3353,
+      "image_contrast_std": 1.3733,
+      "surface_voxel_fraction": 0.4181,
+      "qc_passed": true
+    },
+    {
+      "case_id": "hippocampus_014",
+      "dice": 0.8778,
+      "random_baseline_dice": 0.0397,
+      "foreground_voxels": 3622,
+      "image_contrast_std": 1.3131,
+      "surface_voxel_fraction": 0.4238,
+      "qc_passed": true
+    },
+    {
+      "case_id": "hippocampus_017",
+      "dice": 0.9223,
+      "random_baseline_dice": 0.0409,
+      "foreground_voxels": 3478,
+      "image_contrast_std": 1.2008,
+      "surface_voxel_fraction": 0.3948,
+      "qc_passed": true
+    },
+    {
+      "case_id": "hippocampus_036",
+      "dice": 0.9139,
+      "random_baseline_dice": 0.0344,
+      "foreground_voxels": 3509,
+      "image_contrast_std": 1.3308,
+      "surface_voxel_fraction": 0.3993,
+      "qc_passed": true
+    },
+    {
+      "case_id": "hippocampus_038",
+      "dice": 0.8754,
+      "random_baseline_dice": 0.0377,
+      "foreground_voxels": 3558,
+      "image_contrast_std": 1.3551,
+      "surface_voxel_fraction": 0.4036,
+      "qc_passed": true
+    },
+    {
+      "case_id": "hippocampus_039",
+      "dice": 0.9148,
+      "random_baseline_dice": 0.038,
+      "foreground_voxels": 3658,
+      "image_contrast_std": 1.2772,
+      "surface_voxel_fraction": 0.4112,
+      "qc_passed": true
+    },
+    {
+      "case_id": "hippocampus_040",
+      "dice": 0.9104,
+      "random_baseline_dice": 0.0368,
+      "foreground_voxels": 3445,
+      "image_contrast_std": 1.2965,
+      "surface_voxel_fraction": 0.4209,
+      "qc_passed": true
+    },
+    {
+      "case_id": "hippocampus_042",
+      "dice": 0.8337,
+      "random_baseline_dice": 0.0421,
+      "foreground_voxels": 3847,
+      "image_contrast_std": 1.2274,
+      "surface_voxel_fraction": 0.3871,
+      "qc_passed": true
+    },
+    {
+      "case_id": "hippocampus_048",
+      "dice": 0.907,
+      "random_baseline_dice": 0.0371,
+      "foreground_voxels": 3272,
+      "image_contrast_std": 1.1664,
+      "surface_voxel_fraction": 0.4013,
+      "qc_passed": true
+    },
+    {
+      "case_id": "hippocampus_050",
+      "dice": 0.9264,
+      "random_baseline_dice": 0.0389,
+      "foreground_voxels": 3831,
+      "image_contrast_std": 1.2801,
+      "surface_voxel_fraction": 0.3936,
+      "qc_passed": true
+    },
+    {
+      "case_id": "hippocampus_053",
+      "dice": 0.9292,
+      "random_baseline_dice": 0.0396,
+      "foreground_voxels": 3519,
+      "image_contrast_std": 1.2907,
+      "surface_voxel_fraction": 0.3956,
+      "qc_passed": true
+    },
+    {
+      "case_id": "hippocampus_057",
+      "dice": 0.9042,
+      "random_baseline_dice": 0.0322,
+      "foreground_voxels": 2773,
+      "image_contrast_std": 1.1842,
+      "surface_voxel_fraction": 0.4226,
+      "qc_passed": true
+    },
+    {
+      "case_id": "hippocampus_058",
+      "dice": 0.9139,
+      "random_baseline_dice": 0.0403,
+      "foreground_voxels": 3127,
+      "image_contrast_std": 1.2533,
+      "surface_voxel_fraction": 0.4224,
+      "qc_passed": true
+    },
+    {
+      "case_id": "hippocampus_074",
+      "dice": 0.906,
+      "random_baseline_dice": 0.0322,
+      "foreground_voxels": 3000,
+      "image_contrast_std": 1.4283,
+      "surface_voxel_fraction": 0.3827,
+      "qc_passed": true
+    },
+    {
+      "case_id": "hippocampus_095",
+      "dice": 0.9044,
+      "random_baseline_dice": 0.0385,
+      "foreground_voxels": 3785,
+      "image_contrast_std": 1.3545,
+      "surface_voxel_fraction": 0.3844,
+      "qc_passed": true
+    },
+    {
+      "case_id": "hippocampus_097",
+      "dice": 0.9119,
+      "random_baseline_dice": 0.0298,
+      "foreground_voxels": 2753,
+      "image_contrast_std": 1.2055,
+      "surface_voxel_fraction": 0.4159,
+      "qc_passed": true
+    },
+    {
+      "case_id": "hippocampus_106",
+      "dice": 0.9155,
+      "random_baseline_dice": 0.0311,
+      "foreground_voxels": 3092,
+      "image_contrast_std": 1.3005,
+      "surface_voxel_fraction": 0.392,
+      "qc_passed": true
+    },
+    {
+      "case_id": "hippocampus_108",
+      "dice": 0.9328,
+      "random_baseline_dice": 0.0468,
+      "foreground_voxels": 3940,
+      "image_contrast_std": 1.22,
+      "surface_voxel_fraction": 0.3756,
+      "qc_passed": true
+    },
+    {
+      "case_id": "hippocampus_127",
+      "dice": 0.9198,
+      "random_baseline_dice": 0.0372,
+      "foreground_voxels": 3749,
+      "image_contrast_std": 1.3415,
+      "surface_voxel_fraction": 0.3905,
+      "qc_passed": true
+    },
+    {
+      "case_id": "hippocampus_132",
+      "dice": 0.9312,
+      "random_baseline_dice": 0.0354,
+      "foreground_voxels": 3251,
+      "image_contrast_std": 1.3835,
+      "surface_voxel_fraction": 0.3934,
+      "qc_passed": true
+    },
+    {
+      "case_id": "hippocampus_138",
+      "dice": 0.9219,
+      "random_baseline_dice": 0.0241,
+      "foreground_voxels": 2534,
+      "image_contrast_std": 1.3016,
+      "surface_voxel_fraction": 0.4305,
+      "qc_passed": true
+    },
+    {
+      "case_id": "hippocampus_142",
+      "dice": 0.936,
+      "random_baseline_dice": 0.0241,
+      "foreground_voxels": 2697,
+      "image_contrast_std": 1.3893,
+      "surface_voxel_fraction": 0.3819,
+      "qc_passed": true
+    },
+    {
+      "case_id": "hippocampus_146",
+      "dice": 0.9251,
+      "random_baseline_dice": 0.0414,
+      "foreground_voxels": 3522,
+      "image_contrast_std": 1.1163,
+      "surface_voxel_fraction": 0.4242,
+      "qc_passed": true
+    },
+    {
+      "case_id": "hippocampus_154",
+      "dice": 0.9392,
+      "random_baseline_dice": 0.0281,
+      "foreground_voxels": 3257,
+      "image_contrast_std": 1.3252,
+      "surface_voxel_fraction": 0.378,
+      "qc_passed": true
+    },
+    {
+      "case_id": "hippocampus_156",
+      "dice": 0.9167,
+      "random_baseline_dice": 0.0424,
+      "foreground_voxels": 3600,
+      "image_contrast_std": 1.2831,
+      "surface_voxel_fraction": 0.3925,
+      "qc_passed": true
+    },
+    {
+      "case_id": "hippocampus_158",
+      "dice": 0.9017,
+      "random_baseline_dice": 0.0373,
+      "foreground_voxels": 3412,
+      "image_contrast_std": 1.2643,
+      "surface_voxel_fraction": 0.4305,
+      "qc_passed": true
+    },
+    {
+      "case_id": "hippocampus_161",
+      "dice": 0.9394,
+      "random_baseline_dice": 0.0407,
+      "foreground_voxels": 3717,
+      "image_contrast_std": 1.2872,
+      "surface_voxel_fraction": 0.3785,
+      "qc_passed": true
+    },
+    {
+      "case_id": "hippocampus_162",
+      "dice": 0.9358,
+      "random_baseline_dice": 0.037,
+      "foreground_voxels": 3420,
+      "image_contrast_std": 1.2741,
+      "surface_voxel_fraction": 0.3708,
+      "qc_passed": true
+    },
+    {
+      "case_id": "hippocampus_171",
+      "dice": 0.9266,
+      "random_baseline_dice": 0.04,
+      "foreground_voxels": 3674,
+      "image_contrast_std": 1.379,
+      "surface_voxel_fraction": 0.3805,
+      "qc_passed": true
+    },
+    {
+      "case_id": "hippocampus_190",
+      "dice": 0.9046,
+      "random_baseline_dice": 0.0348,
+      "foreground_voxels": 3309,
+      "image_contrast_std": 1.2546,
+      "surface_voxel_fraction": 0.4379,
+      "qc_passed": true
+    },
+    {
+      "case_id": "hippocampus_194",
+      "dice": 0.9119,
+      "random_baseline_dice": 0.0325,
+      "foreground_voxels": 2894,
+      "image_contrast_std": 1.1867,
+      "surface_voxel_fraction": 0.4364,
+      "qc_passed": true
+    },
+    {
+      "case_id": "hippocampus_199",
+      "dice": 0.8914,
+      "random_baseline_dice": 0.0279,
+      "foreground_voxels": 2570,
+      "image_contrast_std": 1.1455,
+      "surface_voxel_fraction": 0.4121,
+      "qc_passed": true
+    },
+    {
+      "case_id": "hippocampus_212",
+      "dice": 0.9117,
+      "random_baseline_dice": 0.039,
+      "foreground_voxels": 3582,
+      "image_contrast_std": 1.308,
+      "surface_voxel_fraction": 0.4076,
+      "qc_passed": true
+    },
+    {
+      "case_id": "hippocampus_215",
+      "dice": 0.9037,
+      "random_baseline_dice": 0.036,
+      "foreground_voxels": 3333,
+      "image_contrast_std": 1.2586,
+      "surface_voxel_fraction": 0.4269,
+      "qc_passed": true
+    },
+    {
+      "case_id": "hippocampus_227",
+      "dice": 0.9328,
+      "random_baseline_dice": 0.0363,
+      "foreground_voxels": 3536,
+      "image_contrast_std": 1.2252,
+      "surface_voxel_fraction": 0.386,
+      "qc_passed": true
+    },
+    {
+      "case_id": "hippocampus_234",
+      "dice": 0.886,
+      "random_baseline_dice": 0.0344,
+      "foreground_voxels": 3216,
+      "image_contrast_std": 1.2799,
+      "surface_voxel_fraction": 0.4132,
+      "qc_passed": true
+    },
+    {
+      "case_id": "hippocampus_238",
+      "dice": 0.931,
+      "random_baseline_dice": 0.0428,
+      "foreground_voxels": 3987,
+      "image_contrast_std": 1.2521,
+      "surface_voxel_fraction": 0.4038,
+      "qc_passed": true
+    },
+    {
+      "case_id": "hippocampus_243",
+      "dice": 0.8822,
+      "random_baseline_dice": 0.0357,
+      "foreground_voxels": 2956,
+      "image_contrast_std": 1.0554,
+      "surface_voxel_fraction": 0.4462,
+      "qc_passed": true
+    },
+    {
+      "case_id": "hippocampus_250",
+      "dice": 0.9205,
+      "random_baseline_dice": 0.0407,
+      "foreground_voxels": 3431,
+      "image_contrast_std": 1.2303,
+      "surface_voxel_fraction": 0.3976,
+      "qc_passed": true
+    },
+    {
+      "case_id": "hippocampus_251",
+      "dice": 0.9224,
+      "random_baseline_dice": 0.0395,
+      "foreground_voxels": 3575,
+      "image_contrast_std": 1.2497,
+      "surface_voxel_fraction": 0.4017,
+      "qc_passed": true
+    },
+    {
+      "case_id": "hippocampus_257",
+      "dice": 0.8618,
+      "random_baseline_dice": 0.0342,
+      "foreground_voxels": 2863,
+      "image_contrast_std": 1.2308,
+      "surface_voxel_fraction": 0.4516,
+      "qc_passed": true
+    },
+    {
+      "case_id": "hippocampus_260",
+      "dice": 0.9161,
+      "random_baseline_dice": 0.0383,
+      "foreground_voxels": 3097,
+      "image_contrast_std": 1.1219,
+      "surface_voxel_fraction": 0.4169,
+      "qc_passed": true
+    },
+    {
+      "case_id": "hippocampus_276",
+      "dice": 0.9221,
+      "random_baseline_dice": 0.0397,
+      "foreground_voxels": 3643,
+      "image_contrast_std": 1.2393,
+      "surface_voxel_fraction": 0.3917,
+      "qc_passed": true
+    },
+    {
+      "case_id": "hippocampus_280",
+      "dice": 0.8464,
+      "random_baseline_dice": 0.0299,
+      "foreground_voxels": 2613,
+      "image_contrast_std": 1.2028,
+      "surface_voxel_fraction": 0.4573,
+      "qc_passed": true
+    },
+    {
+      "case_id": "hippocampus_295",
+      "dice": 0.8768,
+      "random_baseline_dice": 0.0383,
+      "foreground_voxels": 3628,
+      "image_contrast_std": 1.319,
+      "surface_voxel_fraction": 0.4079,
+      "qc_passed": true
+    },
+    {
+      "case_id": "hippocampus_298",
+      "dice": 0.858,
+      "random_baseline_dice": 0.0296,
+      "foreground_voxels": 2857,
+      "image_contrast_std": 1.1778,
+      "surface_voxel_fraction": 0.4428,
+      "qc_passed": true
+    },
+    {
+      "case_id": "hippocampus_302",
+      "dice": 0.9167,
+      "random_baseline_dice": 0.0361,
+      "foreground_voxels": 3856,
+      "image_contrast_std": 1.2759,
+      "surface_voxel_fraction": 0.3784,
+      "qc_passed": true
+    },
+    {
+      "case_id": "hippocampus_327",
+      "dice": 0.92,
+      "random_baseline_dice": 0.0432,
+      "foreground_voxels": 3643,
+      "image_contrast_std": 1.2116,
+      "surface_voxel_fraction": 0.4139,
+      "qc_passed": true
+    },
+    {
+      "case_id": "hippocampus_328",
+      "dice": 0.9241,
+      "random_baseline_dice": 0.0465,
+      "foreground_voxels": 3957,
+      "image_contrast_std": 1.234,
+      "surface_voxel_fraction": 0.4013,
+      "qc_passed": true
+    },
+    {
+      "case_id": "hippocampus_330",
+      "dice": 0.7896,
+      "random_baseline_dice": 0.042,
+      "foreground_voxels": 3997,
+      "image_contrast_std": 1.2051,
+      "surface_voxel_fraction": 0.4056,
+      "qc_passed": true
+    },
+    {
+      "case_id": "hippocampus_335",
+      "dice": 0.875,
+      "random_baseline_dice": 0.0245,
+      "foreground_voxels": 2532,
+      "image_contrast_std": 1.376,
+      "surface_voxel_fraction": 0.453,
+      "qc_passed": true
+    },
+    {
+      "case_id": "hippocampus_351",
+      "dice": 0.9215,
+      "random_baseline_dice": 0.0341,
+      "foreground_voxels": 3724,
+      "image_contrast_std": 1.3214,
+      "surface_voxel_fraction": 0.3649,
+      "qc_passed": true
+    },
+    {
+      "case_id": "hippocampus_353",
+      "dice": 0.8728,
+      "random_baseline_dice": 0.0296,
+      "foreground_voxels": 2755,
+      "image_contrast_std": 1.2237,
+      "surface_voxel_fraction": 0.469,
+      "qc_passed": true
+    },
+    {
+      "case_id": "hippocampus_361",
+      "dice": 0.8757,
+      "random_baseline_dice": 0.0346,
+      "foreground_voxels": 3105,
+      "image_contrast_std": 1.2071,
+      "surface_voxel_fraction": 0.4586,
+      "qc_passed": true
+    },
+    {
+      "case_id": "hippocampus_370",
+      "dice": 0.9012,
+      "random_baseline_dice": 0.0371,
+      "foreground_voxels": 3398,
+      "image_contrast_std": 1.2861,
+      "surface_voxel_fraction": 0.4208,
+      "qc_passed": true
+    },
+    {
+      "case_id": "hippocampus_373",
+      "dice": 0.9262,
+      "random_baseline_dice": 0.0408,
+      "foreground_voxels": 3689,
+      "image_contrast_std": 1.2614,
+      "surface_voxel_fraction": 0.3838,
+      "qc_passed": true
+    },
+    {
+      "case_id": "hippocampus_380",
+      "dice": 0.9329,
+      "random_baseline_dice": 0.0377,
+      "foreground_voxels": 3435,
+      "image_contrast_std": 1.2886,
+      "surface_voxel_fraction": 0.3817,
+      "qc_passed": true
+    },
+    {
+      "case_id": "hippocampus_383",
+      "dice": 0.9224,
+      "random_baseline_dice": 0.0414,
+      "foreground_voxels": 3420,
+      "image_contrast_std": 1.2578,
+      "surface_voxel_fraction": 0.414,
+      "qc_passed": true
+    },
+    {
+      "case_id": "hippocampus_386",
+      "dice": 0.9336,
+      "random_baseline_dice": 0.0309,
+      "foreground_voxels": 3208,
+      "image_contrast_std": 1.259,
+      "surface_voxel_fraction": 0.3868,
+      "qc_passed": true
+    },
+    {
+      "case_id": "hippocampus_390",
+      "dice": 0.8885,
+      "random_baseline_dice": 0.0343,
+      "foreground_voxels": 3252,
+      "image_contrast_std": 1.2391,
+      "surface_voxel_fraction": 0.4293,
+      "qc_passed": true
+    }
+  ],
+  "aggregate": {
+    "mean_dice": 0.9063,
+    "median_dice": 0.9143,
+    "std_dice": 0.0281,
+    "min_dice": 0.7896,
+    "max_dice": 0.9394
+  },
+  "sanity_check": {
+    "random_model_mean_dice": 0.0364,
+    "trained_model_mean_dice": 0.9063,
+    "trained_beats_random": true
+  },
+  "error_analysis": {
+    "worst_cases": [
+      {
+        "case_id": "hippocampus_330",
+        "dice": 0.7896,
+        "random_baseline_dice": 0.042,
+        "foreground_voxels": 3997,
+        "image_contrast_std": 1.2051,
+        "surface_voxel_fraction": 0.4056,
+        "qc_passed": true
+      },
+      {
+        "case_id": "hippocampus_042",
+        "dice": 0.8337,
+        "random_baseline_dice": 0.0421,
+        "foreground_voxels": 3847,
+        "image_contrast_std": 1.2274,
+        "surface_voxel_fraction": 0.3871,
+        "qc_passed": true
+      },
+      {
+        "case_id": "hippocampus_280",
+        "dice": 0.8464,
+        "random_baseline_dice": 0.0299,
+        "foreground_voxels": 2613,
+        "image_contrast_std": 1.2028,
+        "surface_voxel_fraction": 0.4573,
+        "qc_passed": true
+      },
+      {
+        "case_id": "hippocampus_298",
+        "dice": 0.858,
+        "random_baseline_dice": 0.0296,
+        "foreground_voxels": 2857,
+        "image_contrast_std": 1.1778,
+        "surface_voxel_fraction": 0.4428,
+        "qc_passed": true
+      },
+      {
+        "case_id": "hippocampus_257",
+        "dice": 0.8618,
+        "random_baseline_dice": 0.0342,
+        "foreground_voxels": 2863,
+        "image_contrast_std": 1.2308,
+        "surface_voxel_fraction": 0.4516,
+        "qc_passed": true
+      }
+    ],
+    "feature_correlations_with_dice": {
+      "foreground_voxels": 0.175,
+      "image_contrast_std": 0.214,
+      "surface_voxel_fraction": -0.532
+    },
+    "hypothesis": "Of the case-level features tested, surface_voxel_fraction (the fraction of ground-truth foreground voxels sitting on the structure's boundary, i.e. foreground with >=1 background 6-neighbor) correlates most strongly with Dice (Pearson r=-0.532 across all 60 eval cases), well above foreground_voxels (r=0.175) or image_contrast_std (r=0.214). Hippocampus volume alone is a weak predictor of case difficulty; a higher boundary-to-volume ratio -- a thinner or more irregularly-shaped structure with less solid interior -- is a better one. That matches the mechanics of Dice on small structures: Dice's numerator/denominator are both dominated by boundary voxels when the interior is small relative to the surface, so the same absolute number of boundary misclassifications costs more Dice on a high-surface-fraction case than a low-surface-fraction one."
+  },
+  "qc_summary": {
+    "cases_qc_passed": 60,
+    "cases_qc_failed": 0,
+    "check_failure_counts": {}
+  }
+}
