@@ -1,0 +1,51 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+
+      - name: install CPU-only torch + deps
+        run: |
+          pip install --index-url https://download.pytorch.org/whl/cpu torch
+          pip install -r requirements.txt
+
+      - name: run test suite (unit + integration + sanity)
+        run: pytest tests/ -v
+
+      - name: train + evaluate on tiny CI-only subset
+        run: |
+          python scripts/train.py \
+            --data-dir data/fixture --epochs 3 --n-eval 2 --batch-size 2 \
+            --checkpoint checkpoints/ci_unet3d.pt --split-file checkpoints/ci_split.json
+          python scripts/evaluate.py \
+            --data-dir data/fixture --checkpoint checkpoints/ci_unet3d.pt \
+            --split-file checkpoints/ci_split.json --out /tmp/ci_report.json \
+            --dataset-label "Task04_Hippocampus (CI fixture subset, not the full-scale run)"
+          cat /tmp/ci_report.json
+
+      - name: smoke-test the API starts and responds
+        run: |
+          MEDSCANQC_DATA_DIR=data/fixture MEDSCANQC_CHECKPOINT=checkpoints/ci_unet3d.pt \
+            python -c "
+          from fastapi.testclient import TestClient
+          from medscanqc.api import app
+          client = TestClient(app)
+          resp = client.get('/health')
+          assert resp.status_code == 200, resp.text
+          print(resp.json())
+          "
+        env:
+          PYTHONPATH: src
