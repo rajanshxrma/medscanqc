@@ -24,29 +24,29 @@ QC-report API that a downstream tool could actually call.
 **Source**: [Medical Segmentation Decathlon](http://medicaldecathlon.com/)
 (MSD), Task04_Hippocampus. Left/right hippocampus segmentation from T1 MRI,
 contributed by Vanderbilt University Medical Center. **License: CC-BY-SA
-4.0** — genuinely free, no account or license gate. Verified downloadable
+4.0**, genuinely free, no account or license gate. Verified downloadable
 at build time from the same S3 mirror MONAI's `DecathlonDataset` uses:
 `https://msd-for-monai.s3-us-west-2.amazonaws.com/Task04_Hippocampus.tar`
 (~28MB tar, 260 labeled training volumes + 130 unlabeled test volumes).
 
-**Format note, stated plainly**: MSD ships NIfTI, not native DICOM — this is
+**Format note, stated plainly**: MSD ships NIfTI, not native DICOM, this is
 true of nearly every MSD task and most public segmentation benchmarks. NIfTI
 is used as the training-data format here, which the project spec calls out
 as an acceptable, honest substitution. To still exercise **real** DICOM
 metadata handling (the format a clinical imaging pipeline actually has to
 validate), `medscanqc.dicom_meta` converts NIfTI volumes into real,
-spec-valid single-frame DICOM files with pydicom — genuine tags
+spec-valid single-frame DICOM files with pydicom: genuine tags
 (`SOPClassUID`, `StudyInstanceUID`, `PixelSpacing`, `ImageOrientationPatient`,
 etc.), genuine voxel geometry pulled from the source NIfTI header, written
 with `pydicom.dataset.FileDataset`. The "study" behind them is synthetic
-(there's no real patient or scanner) — that's stated here and in the code,
+(there's no real patient or scanner): that's stated here and in the code,
 not hidden. The DICOM validation path (`validate_dicom_series`) runs against
 these converted files in tests and in the `/qc/case` and `/qc/upload` API
 endpoints.
 
 **Labels**: `0` = background, `1` = Anterior hippocampus, `2` = Posterior
 hippocampus. The baseline model merges `1`+`2` into a single foreground
-class (binary segmentation) — see Limitations for why.
+class (binary segmentation): see Limitations for why.
 
 **What's committed vs. downloaded**: `data/fixture/` (8 real cases, ~670KB)
 is committed to the repo so tests, CI, and a `pytest` run out of a fresh
@@ -89,7 +89,7 @@ docker run -p 8000:8000 medscanqc
 Full numbers are in [`results/report.json`](results/report.json), written by
 `scripts/evaluate.py`. Every number below traces to that file.
 
-**Dataset**: Task04_Hippocampus (full) — 200 cases trained on, 60 held out for evaluation (never seen during training). Task: Task04_Hippocampus binary foreground segmentation (Anterior+Posterior merged).
+**Dataset**: Task04_Hippocampus (full), 200 cases trained on, 60 held out for evaluation (never seen during training). Task: Task04_Hippocampus binary foreground segmentation (Anterior+Posterior merged).
 
 | Metric | Value |
 |---|---|
@@ -130,7 +130,7 @@ Worst 5 cases by Dice on the eval set:
 | Untrained random-weight model | 0.0364 |
 | Trained model | 0.9063 |
 
-The trained model clearly beats the random-weight baseline on the same eval set — confirming training actually learned the segmentation task, not just memorized a shortcut.
+The trained model clearly beats the random-weight baseline on the same eval set: confirming training actually learned the segmentation task, not just memorized a shortcut.
 
 
 ### QC check breakdown
@@ -180,7 +180,7 @@ NIfTI (image, label) pair
             +--------------------+
 ```
 
-- **Model**: a small 3D U-Net (`medscanqc/unet.py`) — 3 downsampling levels,
+- **Model**: a small 3D U-Net (`medscanqc/unet.py`), 3 downsampling levels,
   base width 16, ~1.4M parameters. Sized deliberately small: the padded
   input volume is only 48x64x48 voxels, so a larger network would just
   overfit 260 cases.
@@ -190,7 +190,7 @@ NIfTI (image, label) pair
 - **Loss**: combined soft-Dice + BCE (`medscanqc/losses.py`), standard for
   imbalanced binary segmentation where foreground is a small fraction of
   the volume.
-- **Training**: `scripts/train.py` — Adam, lr=1e-3, batch size 4, on
+- **Training**: `scripts/train.py`, Adam, lr=1e-3, batch size 4, on
   Apple MPS (falls back to CUDA, then CPU). Deterministic train/eval split
   via a fixed seed, written to `checkpoints/split.json`.
 - **Evaluation**: `scripts/evaluate.py` computes per-case Dice, runs every
@@ -199,7 +199,7 @@ NIfTI (image, label) pair
   `results/report.json`.
 - **QC API**: `medscanqc/qc_pipeline.py::run_case_qc()` is the single
   function both `evaluate.py`-style batch reporting and the live FastAPI
-  endpoints call — one code path, so the report a batch eval produces and
+  endpoints call, one code path, so the report a batch eval produces and
   the report the API returns can't silently drift apart.
 
 ## Limitations & Roadmap
@@ -210,7 +210,7 @@ NIfTI (image, label) pair
   Roadmap: multi-class output head + per-class Dice.
 - **Small dataset, small model, single random seed.** 260 total labeled
   cases, no k-fold cross-validation, one training run. Dice numbers here
-  are a real baseline, not a claim of SOTA performance — MSD Task04
+  are a real baseline, not a claim of SOTA performance: MSD Task04
   leaderboard entries reach mid-0.80s to high-0.80s Dice with much larger
   models, more data augmentation, and ensembling.
 - **No data augmentation.** Training uses raw (normalized) volumes only.
@@ -223,11 +223,11 @@ NIfTI (image, label) pair
   PACS. A production version of this tool would need to be validated
   against real, heterogeneous DICOM from multiple vendors/scanners.
 - **CI trains on a 6-case fixture subset**, not the full 260-case dataset
-  (the same CI-vs-full-eval split used elsewhere in this portfolio) — CI
+  (the same CI-vs-full-eval split used elsewhere in this portfolio): CI
   is a correctness/regression check on the pipeline, not a reproduction of
   the full-scale Results numbers above.
 - **No uncertainty calibration.** The `/qc/upload` endpoint's "confidence"
-  signal is `mean(|sigmoid(logit) - 0.5| * 2)` — a simple margin-from-decision-
+  signal is `mean(|sigmoid(logit) - 0.5| * 2)`: a simple margin-from-decision-
   boundary measure, not a calibrated uncertainty estimate (e.g. MC dropout
   or deep ensembles). Roadmap item if this pipeline needs to flag
   low-confidence cases for review in practice.
@@ -269,5 +269,5 @@ tests/
 ## License
 
 MIT (code, this repository). The underlying Task04_Hippocampus dataset
-(`data/fixture/`) is CC-BY-SA 4.0 per the Medical Segmentation Decathlon —
+(`data/fixture/`) is CC-BY-SA 4.0 per the Medical Segmentation Decathlon:
 see `data/fixture/imagesTr` / `labelsTr` provenance above.
