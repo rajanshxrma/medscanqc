@@ -58,3 +58,5 @@ Training writes `checkpoints/unet3d.pt` and the split to `checkpoints/split.json
 The recorded split used 200 training and 60 held-out cases. Mean Dice was 0.9063, versus 0.0364 for random weights on the same cases. All 60 passed the batch QC checks, including the lowest-scoring case (`hippocampus_330`, Dice 0.7896). Boundary-voxel fraction had the strongest correlation with lower Dice among the measured features (Pearson `r = −0.532`). The evaluation covers one split and a merged foreground mask.
 
 Code is [MIT licensed](LICENSE). The [bundled Task04 fixture](data/fixture) retains the dataset's [CC BY-SA 4.0 license](https://creativecommons.org/licenses/by-sa/4.0/).
+
+Found this useful? A star helps other people find the project.
